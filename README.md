@@ -18,8 +18,8 @@ git clone https://github.com/sixmillions/vfox-tomcat.git tomcat
 # Search all available versions
 vfox search tomcat
 
-# Search specific major version [3, 11]
-vfox search tomcat 8
+# Search specific major version
+vfox search tomcat 9
 
 # Install a specific version
 vfox install tomcat@9.0.99
@@ -32,6 +32,6 @@ vfox use tomcat@v9.0.80
 
 ## Features
 
-- Supports Tomcat versions 3.x to 11.x
-- Automatic checksum verification (sha512/md5/sha1)
+- Supports Tomcat versions 3.x to new
+- Automatic checksum verification (sha512)
 - Sets environment variables: CATALINA_HOME, CATALINA_BASE, PATH
