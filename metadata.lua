@@ -33,13 +33,13 @@ NOTE:
     you can set this address to the manifest file address, so that the plugin can be updated automatically.
 
  --]]
-PLUGIN.manifestUrl = "https://github.com/version-fox/vfox-plugin-template/releases/download/manifest/manifest.json"
+PLUGIN.manifestUrl = "https://github.com/sixmillions/vfox-tomcat/releases/download/manifest/manifest.json"
 -- Some things that need user to be attention!
 PLUGIN.notes = {
     "-------- quick start --------",
     "Search all versions: vfox search tomcat",
     "Search specific version: vfox search tomcat 8",
-    "Currently defined major versions are [3, 11]"
+    "Currently defined major versions are [3, new version]"
 }
 
 --- List legacy configuration filenames for determining the specified version of the tool.

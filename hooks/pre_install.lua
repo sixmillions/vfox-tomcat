@@ -7,12 +7,8 @@ local http = require("http")
 --- @field ctx.version string User-input version
 --- @return table Version information
 function PLUGIN:PreInstall(ctx)
-    local v = ctx.version
-    
-    -- Remove 'v' prefix if present (e.g., "v9.0.99" -> "9.0.99")
-    if v:match("^v%d") then
-        v = v:sub(2)
-    end
+    -- Normalize version string (remove 'v' prefix if present)
+    local v = util:normalizeVersion(ctx.version)
     
     -- Extract major version number (e.g., "9.0.99" -> "9")
     local major = v:match("^(%d+)")
@@ -25,20 +21,16 @@ function PLUGIN:PreInstall(ctx)
     
     -- Get available major versions dynamically
     local available_majors = util:getMajorVersions()
-    local min_version = 3
-    local max_version = available_majors[#available_majors] or 11
     
-    -- Validate major version is within supported range
-    if major_num < min_version or major_num > max_version then
-        error(string.format("Unsupported major version: %d. Supported versions: %d-%d", 
-            major_num, min_version, max_version))
+    -- Validate major version using util function
+    local is_valid, err_msg = util:validateMajorVersion(major_num, available_majors)
+    if not is_valid then
+        error(string.format("Unsupported major version: %d. %s", major_num, err_msg))
     end
     
-    -- Try to fetch checksum file (priority: sha512 > md5 > sha1)
+    -- Try to fetch checksum file (priority: sha512)
     local checksums = {
         {"sha512", util.CHECKSUM_URL:format(major, v, v, "sha512")},
-        --{"md5", util.CHECKSUM_URL:format(major, v, v, "md5")},
-        --{"sha1", util.CHECKSUM_URL:format(major, v, v, "sha1")},
     }
     
     for _, checksum_pair in ipairs(checksums) do
@@ -59,12 +51,16 @@ function PLUGIN:PreInstall(ctx)
             -- Format: <checksum> <space>*<filename>
             -- Example: abc123def456 *apache-tomcat-10.0.18.tar.gz
             local checksum_value = resp.body:match("^([a-fA-F0-9]+)")
-            result[checksum_type] = checksum_value or resp.body
+            if checksum_value then
+                result[checksum_type] = checksum_value
+            else
+                result[checksum_type] = resp.body
+            end
             
             return result
         end
     end
     
-    -- If no checksums are available, return error
-    error(string.format("Unable to fetch checksum for version %s. Version may not exist.", v))
+    -- If no checksums are available, version likely doesn't exist
+    error(string.format("Unable to fetch checksum for version %s. Version may not exist or network error occurred.", v))
 end

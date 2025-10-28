@@ -7,6 +7,8 @@ Tomcat plugin for vfox.
 After installing vfox, install the plugin by running:
 
 ```bash
+vfox add tomcat
+
 # Install via git clone
 cd C:\Users\<USER>\.version-fox\plugin
 git clone https://github.com/sixmillions/vfox-tomcat.git tomcat
