@@ -1,39 +1,39 @@
+local util = require("util")
+local http = require("http")
 --- Returns some pre-installed information, such as version number, download address, local files, etc.
 --- If checksum is provided, vfox will automatically check it for you.
 --- @param ctx table
 --- @field ctx.version string User-input version
 --- @return table Version information
 function PLUGIN:PreInstall(ctx)
-    local version = ctx.version
-    return {
-        --- Version number
-        version = "xxx",
-        --- remote URL or local file path [optional]
-        url = "xxx",
-        --- SHA256 checksum [optional]
-        sha256 = "xxx",
-        --- md5 checksum [optional]
-        md5 = "xxx",
-        --- sha1 checksum [optional]
-        sha1 = "xxx",
-        --- sha512 checksum [optional]
-        sha512 = "xx",
-        --- additional need files [optional]
-        addition = {
-            {
-                --- additional file name !
-                name = "xxx",
-                --- remote URL or local file path [optional]
-                url = "xxx",
-                --- SHA256 checksum [optional]
-                sha256 = "xxx",
-                --- md5 checksum [optional]
-                md5 = "xxx",
-                --- sha1 checksum [optional]
-                sha1 = "xxx",
-                --- sha512 checksum [optional]
-                sha512 = "xx",
+    local v = ctx.version
+    local major = v:match("^(.-)%.")
+    if tonumber(major) ~= nil then
+        if tonumber(major) >= 3 and tonumber(major) <= 11 then
+            local checksums = {
+                sha512 = util.CHECKSUM_URL:format(major, v, v, "sha512"),
+                md5 = util.CHECKSUM_URL:format(major, v, v, "md5"),
+                sha1 = util.CHECKSUM_URL:format(major, v, v, "sha1"),
             }
-        }
-    }
+            for k, url in pairs(checksums) do
+                local resp, err = http.get({
+                    url = url
+                })
+                if err == nil and resp.status_code == 200 then
+                    local result = {
+                        version = v,
+                        url = util.FILE_URL:format(major, v, v),
+                    }
+                    local removeSpace = string.match(resp.body,"(.-)%s")
+                    result[k] = removeSpace or resp.body
+                    return result
+                end
+            end
+        else
+            error("invalid version: " .. v)
+        end
+    else
+        error("invalid version: " .. v)
+    end
+    return {}
 end

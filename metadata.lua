@@ -3,15 +3,15 @@ PLUGIN = {}
 
 --- !!! MUST BE SET !!!
 --- Plugin name
-PLUGIN.name = "your plugin name"
+PLUGIN.name = "tomcat"
 --- Plugin version
 PLUGIN.version = "0.0.1"
 --- Plugin homepage
-PLUGIN.homepage = "https://github.com/version-fox/vfox-plugin-template"
+PLUGIN.homepage = "https://github.com/sixmillions/vfox-tomcat"
 --- Plugin license, please choose a correct license according to your needs.
 PLUGIN.license = "Apache 2.0"
 --- Plugin description
-PLUGIN.description = "your plugin description"
+PLUGIN.description = "Tomcat plugin for vfox."
 
 
 --- !!! OPTIONAL !!!
@@ -36,6 +36,10 @@ NOTE:
 PLUGIN.manifestUrl = "https://github.com/version-fox/vfox-plugin-template/releases/download/manifest/manifest.json"
 -- Some things that need user to be attention!
 PLUGIN.notes = {
+    "-------- quick start --------",
+    "Search all versions: vfox search tomcat",
+    "Search specific version: vfox search tomcat 8",
+    "Currently defined major versions are [3, 11]"
 }
 
 --- List legacy configuration filenames for determining the specified version of the tool.
